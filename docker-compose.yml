@@ -1,0 +1,54 @@
+# version: '3.8'
+
+# services:
+#   dev_aip_api_vietocr_onnx:
+#     image: dev_aip_api_vietocr_onnx:1.0.0
+#     container_name: dev_aip_api_vietocr_onnx
+#     ports:
+#       - "8004:8000"
+#     volumes:
+#       - ./src:/workspace/src
+#     deploy:
+#       resources:
+#         reservations:
+#           devices:
+#             - driver: nvidia
+#               count: all
+#               capabilities: [gpu]
+#     restart: unless-stopped
+    
+
+# networks:
+#   default:
+#     external: true
+#     name: dev_aip_net
+
+
+
+version: '3.8'
+
+services:
+  dev_aip_api_vietocr_onnx:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dev_aip_api_vietocr_onnx:1.0.0
+    container_name: dev_aip_api_vietocr_onnx
+    ports:
+      - "8004:8000"
+    volumes:
+      - ./src:/workspace/src
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+    
+
+networks:
+  default:
+    external: true
+    name: dev_aip_net
